@@ -7,6 +7,17 @@ services:
     ipc: host
     stdin_open: true
     tty: true
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - XAUTHORITY=/tmp/.Xauthority
+      - QT_X11_NO_MITSHM=1
+      # Raspberry Pi's V3D GPU only exposes OpenGL 3.1, but Gazebo's Ogre2
+      # renderer requires 3.3+, so fall back to llvmpipe (software) by default.
+      - LIBGL_ALWAYS_SOFTWARE=${LIBGL_ALWAYS_SOFTWARE:-1}
     volumes:
       - ./ws:/ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/tmp/.Xauthority:ro
+    devices:
+      - /dev/dri:/dev/dri
     working_dir: /ws
