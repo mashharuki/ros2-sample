@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "ros2-engineering-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dbwls99706/ros2-engineering-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ros2-engineering@ros2-engineering-skills": true
+  }
+}

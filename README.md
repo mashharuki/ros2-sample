@@ -48,7 +48,21 @@ docker compose run --rm ros2
 ros2 run demo_nodes_cpp listener
 ```
 
+## Claude Code Agent Skill
+
+[ros2-engineering-skills](https://github.com/dbwls99706/ros2-engineering-skills) をプラグインとして導入しています。
+ワークスペース/ノード/QoS/ros2_control/Nav2/MoveIt 2 などのROS2エンジニアリング領域で、Claude Codeが参照します。
+
+`.claude/settings.json` にマーケットプレイス登録と有効化設定をコミット済みのため、このリポジトリを開けば
+自動的に有効になります（未導入の場合は Claude Code が案内します）。手動で入れる場合は以下の通りです。
+
+```bash
+claude plugin marketplace add dbwls99706/ros2-engineering-skills
+claude plugin install ros2-engineering@ros2-engineering-skills --scope project
+```
+
 ## 参考文献
 - [ROS2 開発者ドキュメント](https://docs.ros.org/en/jazzy/index.html)
 - [はじめてのROS2：環境構築](https://zenn.dev/dalab/articles/87f4a2acf7b1c3)
 - [ros:jazzy Docker Hub](https://hub.docker.com/_/ros)
+- [ros2-engineering-skills (Agent Skill)](https://github.com/dbwls99706/ros2-engineering-skills)
