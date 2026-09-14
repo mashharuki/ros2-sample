@@ -18,6 +18,8 @@ services:
       - ./ws:/ws
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${HOME}/.Xauthority:/tmp/.Xauthority:ro
-    devices:
-      - /dev/dri:/dev/dri
+    # No /dev/dri passthrough: the Pi's V3D GPU only supports OpenGL 3.1
+    # (Gazebo's Ogre2 needs 3.3+), and having a real DRI device present
+    # makes Mesa's EGL layer pick it over llvmpipe even with
+    # LIBGL_ALWAYS_SOFTWARE=1, which crashes. Software rendering only.
     working_dir: /ws
