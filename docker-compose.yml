@@ -1,0 +1,12 @@
+services:
+  ros2:
+    build: .
+    image: ros2-sample:jazzy
+    container_name: ros2-sample
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./ws:/ws
+    working_dir: /ws
