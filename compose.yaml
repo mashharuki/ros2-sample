@@ -1,0 +1,18 @@
+services:
+  ros:
+    build: .
+    image: ros2-sample:jazzy
+    container_name: ros2-sample
+    # コンテナは常駐させ、`docker compose exec ros bash` で入る
+    stdin_open: true
+    tty: true
+    init: true
+    shm_size: "1gb"            # Gazebo / RViz の共有メモリ不足対策
+    environment:
+      ROS_DOMAIN_ID: "0"
+      RESOLUTION: "1600x900x24"
+    ports:
+      # noVNC は認証なしなので、ローカルホストにだけ公開する
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - ./ws:/ws

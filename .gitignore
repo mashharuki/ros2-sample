@@ -1,0 +1,11 @@
+# colcon のビルド成果物
+ws/build/
+ws/install/
+ws/log/
+
+# ROS bag
+*.db3
+*.mcap
+rosbag2_*/
+
+.DS_Store
