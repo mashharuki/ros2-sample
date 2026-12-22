@@ -9,3 +9,7 @@ ws/log/
 rosbag2_*/
 
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
