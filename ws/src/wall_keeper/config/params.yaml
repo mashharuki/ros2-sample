@@ -1,0 +1,11 @@
+simulator:
+  ros__parameters:
+    initial_distance_m: 1.0
+    noise_std_m: 0.005
+    rate_hz: 50.0
+
+controller:
+  ros__parameters:
+    target_m: 0.20
+    kp: 1.5
+    max_speed_mps: 0.3

@@ -45,3 +45,37 @@ source install/setup.bash
 - GUI は仮想ディスプレイ上のソフトウェア描画。Gazebo は重いので、最初は軽いワールドから。ホスト GPU は使えない。
 - noVNC はパスワードなし。`127.0.0.1` にしか公開していないので、`compose.yaml` のポート指定を `0.0.0.0` に変えないこと。
 - ホストと別ネットワークなので、実機ロボットとの DDS 通信は macOS の Docker では難しい。実機連携の段階で Linux マシンや Pi 側に ROS を置く。
+
+## サンプルパッケージ: 壁キーパー（`ws/src/`）
+
+壁から 20 cm を保つロボットの 1 次元シミュレーション。ノード間の通信、カスタムメッセージ、サービス、launch、`ros2 bag` を一通り使う。
+
+| パッケージ | 内容 |
+|---|---|
+| `robot_interfaces` | `msg/Distance.msg`（距離 + ノイズ）、`srv/SetTarget.srv`（目標距離の変更） |
+| `wall_keeper` | `simulator`（`/cmd_vel` を受けて距離を `/distance` に出す）、`controller`（P 制御）、launch、`config/params.yaml` |
+
+```
+simulator ──/distance──▶ controller
+    ▲                        │
+    └──────/cmd_vel──────────┘        サービス: /set_target
+```
+
+```bash
+# コンテナ内（docker compose exec ros bash）
+cd /ws && colcon build --symlink-install && source install/setup.bash
+
+# 起動（Ctrl+C で止める。& でバックグラウンドにしたら kill で止めること）
+ros2 launch wall_keeper wall_keeper.launch.py
+
+# 別ターミナルで
+ros2 topic echo /distance                       # 距離が 1.0 → 0.20 に収束する
+ros2 service call /set_target robot_interfaces/srv/SetTarget "{target_m: 0.5}"
+ros2 param set /controller kp 3.0               # ゲインを変えて応答を見る
+ros2 bag record -o demo /distance /cmd_vel      # 記録（Ctrl+C で終了）
+ros2 bag play demo                              # 再生
+```
+
+動作確認（2026-12-23）: ビルド成功、50 Hz で配信、目標 0.20 m に収束（0.195 m）、`/set_target` で 0.50 m に変更して追従、負の値は拒否、bag の記録と再生。
+
+試す課題: `kp` を 0.5 / 1.5 / 5.0 に変えて応答をプロットする（月 5 の PID 調整の予習）。`noise_std_m` を増やしたときの挙動も見る。

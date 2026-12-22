@@ -1,0 +1,5 @@
+# 壁から保ちたい距離を変更する
+float32 target_m   # 新しい目標距離 [m]
+---
+bool success
+string message
